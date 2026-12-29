@@ -5,13 +5,13 @@
   // 건강 이야기: posts.js에 적힌 글을 최신순 카드로 보여줍니다
   const list = $('.posts');
   if (list) {
-    const pics = [['공진단', 'gj-wonbang.jpg'], ['경옥고', 'gj-gyeongok.jpg'], ['교통', 'car.jpg'], ['추나', 'chuna.jpg'], ['척추', 'pain-back.jpg'], ['허리', 'pain-back.jpg'], ['관절', 'pain-knee.jpg'], ['무릎', 'pain-knee.jpg'], ['다이어트', 'lean.jpg'], ['성장', 'growth.jpg'], ['소화', 'care-digest.jpg'], ['안면', 'care-face.jpg'], ['비염', 'care-nose.jpg'], ['한약', 'herb.jpg'], ['보약', 'herb.jpg']];
+    const pics = [['산후', 'care-birth.jpg'], ['공진단', 'gj-wonbang.jpg'], ['경옥고', 'gj-gyeongok.jpg'], ['교통', 'car.jpg'], ['추나', 'chuna.jpg'], ['척추', 'pain-back.jpg'], ['허리', 'pain-back.jpg'], ['관절', 'pain-knee.jpg'], ['무릎', 'pain-knee.jpg'], ['다이어트', 'lean.jpg'], ['성장', 'growth.jpg'], ['소화', 'care-digest.jpg'], ['안면', 'care-face.jpg'], ['비염', 'care-nose.jpg'], ['한약', 'herb.jpg'], ['보약', 'herb.jpg']];
     const posts = String(window.POSTS || '').split(/(?=^[ \t]*제목[ \t]*:)/m).map(b => {
       const p = {};
       b.split('\n').forEach(l => { const m = l.match(/^\s*(제목|주소|날짜|분류|소개|사진)\s*:\s*(.*?)\s*$/); if (m) p[m[1]] = m[2]; });
       p.d = (String(p.날짜 || '').match(/\d+/g) || []).slice(0, 3).map((n, i) => n.padStart(i ? 2 : 4, '0')).join('.');
       return p;
-    }).filter(p => p.제목 && /^(https?:\/\/|story-[\w-]+\.html$)/.test(p.주소 || '')).sort((a, b) => b.d.localeCompare(a.d));
+    }).filter(p => p.제목 && /^(https?:\/\/|story-[\w-]+\.html$)/.test(p.주소 || '')).sort((a, b) => b.d.localeCompare(a.d) || b.주소.localeCompare(a.주소));
     posts.slice(0, +list.dataset.max || 999).forEach(p => {
       const add = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
       const li = add('li'), a = add('a'), img = add('img');
