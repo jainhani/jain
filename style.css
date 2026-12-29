@@ -233,6 +233,11 @@ address{font-style:normal;font-size:1.35rem;font-weight:700;line-height:1.5;padd
 .fg h2{font-size:1.45rem;padding-top:14px}
 @media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:40px}.qa p{padding-right:8px}}
 
+/* 좁은 PC 창에서 메뉴가 붙지 않게 */
+.logo,.menu>*{flex:none}
+@media(min-width:1000px) and (max-width:1259px){.menu{gap:20px}.menu a{font-size:.98rem}.logo{font-size:1.25rem}}
+@media(min-width:1000px) and (max-width:1139px){.menu{gap:12px}.menu a{font-size:.9rem}.logo{font-size:1.1rem;gap:7px}.logo svg{width:24px;height:24px}.top .in{gap:14px}}
+
 /* 건강 이야기 */
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
 .posts a{display:block;border-top:1px solid var(--ink);padding-top:16px;text-decoration:none}
@@ -319,6 +324,18 @@ address{font-style:normal;font-size:1.35rem;font-weight:700;line-height:1.5;padd
 }
 
 
+.fee .pair .won{width:21%}
+.fee .pair tr:first-child th,.fee .pair tr:first-child td{border-bottom-color:var(--ink);vertical-align:bottom}
+.fee .pair th.won{color:var(--soft);font-weight:500}
+.fee .pair th.won+th.won,.fee .pair td.won+td.won{padding-left:24px}
+@media(max-width:680px){
+ .fee .pair th.won,.fee .pair tr:first-child td{display:none}
+ .fee .pair .won{width:auto;grid-column:auto;grid-row:auto;text-align:left;padding:4px 0 0}
+ .fee .pair td.won+td.won{padding-left:0}
+ .fee .pair tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fee .pair tr:not(:first-child) th{grid-column:1/-1}
+ .fee .pair .won::before{content:attr(data-l);margin-right:8px;color:var(--soft);font-weight:400}
+}
 footer{background:var(--deep);color:#e4d3c9;font-size:.95rem;padding-block:48px}
 footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px}
 footer strong{color:#fff;font-size:1.1rem}
