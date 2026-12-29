@@ -324,6 +324,15 @@ address{font-style:normal;font-size:1.35rem;font-weight:700;line-height:1.5;padd
 }
 
 
+.fee .m1 .etc,.fee .m1 .won{border-bottom:0;padding-bottom:4px}
+.fee .m2 td{padding-top:4px}
+.fee .m2 .etc{padding-left:12px}
+@media(max-width:680px){
+ .fee tbody .m1{border-bottom:0;padding-bottom:0}.fee tbody .m2{padding-top:2px}
+ .fee .m1 th,.fee .m1 .unit{grid-column:1/-1}
+ .fee .m1 .etc,.fee .m2 .etc{grid-column:1;padding:0}
+ .fee .m1 .won{grid-row:3;padding:0}.fee .m2 .won{padding:0}
+}
 .fee .pair .won{width:21%}
 .fee .pair tr:first-child th,.fee .pair tr:first-child td{border-bottom-color:var(--ink);vertical-align:bottom}
 .fee .pair th.won{color:var(--soft);font-weight:500}
